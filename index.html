@@ -1,0 +1,447 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d19">
+<title>LIVE APP DEVELOPER</title>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080d19;color:#e6edf3;font-family:Arial,sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.top{height:65px;background:#101827;border-bottom:1px solid #263449;display:flex;align-items:center;justify-content:space-between;padding:0 18px;position:sticky;top:0;z-index:5}
+.logo{font-size:20px;font-weight:bold;color:#fff}
+.logo span{color:#36d399}
+.top button,.btn{background:#238636;color:white;border:0;border-radius:7px;padding:10px 14px;font-weight:bold}
+.layout{display:flex;min-height:calc(100vh - 65px)}
+.sidebar{width:225px;background:#0d1422;border-right:1px solid #263449;padding:18px 12px;flex-shrink:0}
+.side-title{font-size:12px;color:#8795a9;margin:15px 10px}
+.nav{display:block;width:100%;text-align:left;background:transparent;color:#bdc9d8;border:0;padding:12px;border-radius:7px;margin:3px 0}
+.nav.active,.nav:hover{background:#1b2a40;color:white}
+.content{padding:25px;width:100%;max-width:1200px;margin:auto}
+h1{font-size:28px;margin:0 0 8px}
+.sub{color:#93a4ba;margin-bottom:25px}
+.panel{background:#101827;border:1px solid #29384c;border-radius:11px;padding:18px;margin-bottom:18px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}
+.stat{background:#111e30;border:1px solid #29384c;padding:18px;border-radius:10px}
+.stat strong{font-size:25px;display:block;margin-bottom:6px}
+.stat small{color:#93a4ba}
+input,select,textarea{width:100%;background:#080f1c;border:1px solid #35465d;border-radius:7px;color:white;padding:12px;margin:7px 0}
+textarea{resize:vertical}
+label{font-size:13px;color:#b8c6d8}
+.project-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px}
+.project{background:#111e30;border:1px solid #29384c;padding:17px;border-radius:10px}
+.project h3{margin:0 0 10px}
+.project small{color:#91a1b6}
+.project button{margin-top:14px}
+.editor-layout{display:grid;grid-template-columns:190px minmax(0,1fr);gap:12px}
+.files{background:#0d1422;border:1px solid #29384c;border-radius:9px;padding:12px}
+.file{padding:10px;border-radius:5px;cursor:pointer;color:#b7c5d8;font-size:13px}
+.file.active,.file:hover{background:#23334b;color:white}
+.editor textarea{height:380px;font-family:monospace;font-size:14px;line-height:1.5;tab-size:2}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.secondary{background:#24344b;color:white;border:1px solid #40516a;border-radius:7px;padding:10px}
+.danger{background:#9e3030;color:white;border:0;border-radius:7px;padding:10px}
+.green{background:#238636;color:white;border:0;border-radius:7px;padding:10px}
+.preview{width:100%;height:400px;background:white;border:0;border-radius:8px}
+.page{display:none}
+.page.active{display:block}
+.icon-preview{width:75px;height:75px;object-fit:cover;border-radius:15px;background:#263449}
+.notice{color:#f0c674;background:#302719;border:1px solid #72552a;padding:13px;border-radius:8px;line-height:1.5}
+.status{color:#36d399;font-size:13px}
+.hidden{display:none}
+@media(max-width:650px){
+ .sidebar{width:65px;padding:12px 5px}
+ .nav{font-size:0;text-align:center;padding:14px 3px}
+ .nav:before{content:attr(data-icon);font-size:20px}
+ .side-title{display:none}
+ .content{padding:14px}
+ .stats{grid-template-columns:1fr 1fr}
+ .editor-layout{grid-template-columns:1fr}
+ .files{display:flex;overflow-x:auto;gap:5px}
+ .file{white-space:nowrap}
+ .top{padding:0 10px}
+ .logo{font-size:16px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="top">
+ <div class="logo">⚡ LIVE <span>APP DEVELOPER</span></div>
+ <button onclick="newProject()">+ New App</button>
+</header>
+
+<div class="layout">
+
+<aside class="sidebar">
+ <div class="side-title">WORKSPACE</div>
+ <button class="nav active" data-page="dashboard" data-icon="🏠" onclick="showPage('dashboard',this)">🏠 Dashboard</button>
+ <button class="nav" data-page="projects" data-icon="📁" onclick="showPage('projects',this)">📁 My Projects</button>
+ <button class="nav" data-page="editor" data-icon="💻" onclick="showPage('editor',this)">💻 Code Editor</button>
+ <button class="nav" data-page="files" data-icon="📂" onclick="showPage('files',this)">📂 Files</button>
+ <button class="nav" data-page="settings" data-icon="⚙️" onclick="showPage('settings',this)">⚙️ App Settings</button>
+ <button class="nav" data-page="build" data-icon="📱" onclick="showPage('build',this)">📱 Build APK</button>
+ <div class="side-title">INFORMATION</div>
+ <button class="nav" data-page="help" data-icon="📖" onclick="showPage('help',this)">📖 Help</button>
+</aside>
+
+<main class="content">
+
+<section class="page active" id="dashboard">
+ <h1>Developer Dashboard</h1>
+ <p class="sub">Welcome to your application development workspace.</p>
+
+ <div class="stats">
+  <div class="stat"><strong id="projectCount">0</strong><small>My Projects</small></div>
+  <div class="stat"><strong>5+</strong><small>Code Languages</small></div>
+  <div class="stat"><strong>Live</strong><small>Preview</small></div>
+ </div>
+
+ <div class="panel">
+  <h2>Start building</h2>
+  <p class="sub">Create your first Android application project.</p>
+  <button class="btn" onclick="newProject()">+ Create New App</button>
+ </div>
+
+ <h2>Recent Projects</h2>
+ <div class="project-list" id="recentProjects"></div>
+</section>
+
+<section class="page" id="projects">
+ <h1>My Projects</h1>
+ <p class="sub">Your saved application projects.</p>
+ <button class="btn" onclick="newProject()">+ Create Project</button>
+ <div class="project-list" id="allProjects" style="margin-top:18px"></div>
+</section>
+
+<section class="page" id="editor">
+ <h1>Code Editor</h1>
+ <p class="sub" id="editorProject">Select a project to begin.</p>
+
+ <div class="actions">
+  <select id="language" onchange="changeLanguage()">
+   <option value="html">HTML</option>
+   <option value="css">CSS</option>
+   <option value="javascript">JavaScript</option>
+   <option value="java">Java</option>
+   <option value="kotlin">Kotlin</option>
+   <option value="xml">XML</option>
+   <option value="json">JSON</option>
+  </select>
+  <button class="green" onclick="saveCode()">Save Code</button>
+  <button class="secondary" onclick="runPreview()">▶ Run Preview</button>
+ </div>
+
+ <div class="editor-layout">
+  <div class="files">
+   <b>EXPLORER</b>
+   <div id="editorFiles"></div>
+  </div>
+  <div class="editor">
+   <textarea id="code" spellcheck="false" placeholder="Write your code here..."></textarea>
+   <p class="status" id="saveStatus">Ready</p>
+  </div>
+ </div>
+</section>
+
+<section class="page" id="files">
+ <h1>Project Files</h1>
+ <p class="sub">Upload images, icons and other project resources.</p>
+ <div class="panel">
+  <h3>Upload files</h3>
+  <input type="file" id="uploadFiles" multiple>
+  <button class="btn" onclick="uploadFiles()">Upload Selected Files</button>
+  <div id="fileList"></div>
+ </div>
+</section>
+
+<section class="page" id="settings">
+ <h1>App Settings</h1>
+ <p class="sub">Configure your application identity.</p>
+ <div class="panel">
+  <label>Application name</label>
+  <input id="appName" placeholder="My Android App">
+  <label>Package name</label>
+  <input id="packageName" placeholder="com.example.myapp">
+  <label>Version</label>
+  <input id="version" value="1.0">
+  <label>Application icon</label>
+  <input type="file" id="appIcon" accept="image/*">
+  <img id="iconPreview" class="icon-preview hidden" alt="App icon preview">
+  <button class="btn" onclick="saveSettings()">Save Settings</button>
+ </div>
+</section>
+
+<section class="page" id="build">
+ <h1>Build Android App</h1>
+ <p class="sub">Prepare your project for Android APK generation.</p>
+ <div class="panel">
+  <h2>📱 Android APK Builder</h2>
+  <p>Project: <b id="buildName">No project selected</b></p>
+  <p>Application package: <span id="buildPackage">Not set</span></p>
+  <div class="notice">
+   APK generation requires a connected Android build server. This GitHub Pages version does not yet have that server connected.
+  </div>
+  <br>
+  <button class="btn" onclick="startBuild()">Build Android APK</button>
+  <p id="buildStatus" class="status"></p>
+ </div>
+</section>
+
+<section class="page" id="help">
+ <h1>Help Center</h1>
+ <div class="panel">
+  <h3>How to use Live App Developer</h3>
+  <ol>
+   <li>Create a new project.</li>
+   <li>Open Code Editor.</li>
+   <li>Write or paste your application code.</li>
+   <li>Upload images and other files.</li>
+   <li>Set your app name and icon.</li>
+   <li>Preview your HTML application.</li>
+   <li>Connect an Android build service to generate a real APK.</li>
+  </ol>
+ </div>
+</section>
+
+</main>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+let projects=JSON.parse(localStorage.getItem("lad_projects")||"[]");
+let current=null;
+let currentFile="index.html";
+let uploaded=[];
+let iconData="";
+
+const templates={
+ "index.html":"<!DOCTYPE html>\n<html>\n<head>\n<title>My App</title>\n</head>\n<body>\n<h1>My First App</h1>\n<p>Welcome!</p>\n</body>\n</html>",
+ "style.css":"body {\n font-family: Arial;\n padding: 20px;\n}",
+ "script.js":"console.log('My first app');",
+ "MainActivity.java":"// Add your Android Java code here",
+ "MainActivity.kt":"// Add your Android Kotlin code here",
+ "AndroidManifest.xml":"<!-- Android manifest goes here -->"
+};
+
+function persist(){
+ localStorage.setItem("lad_projects",JSON.stringify(projects));
+ renderProjects();
+}
+
+function showPage(id,button){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ $(id).classList.add("active");
+ document.querySelectorAll(".nav").forEach(n=>n.classList.remove("active"));
+ if(button)button.classList.add("active");
+}
+
+function newProject(){
+ let name=prompt("Enter your application name:");
+ if(!name||!name.trim())return;
+ let p={
+  id:Date.now(),
+  name:name.trim(),
+  package:"com.example."+name.toLowerCase().replace(/[^a-z0-9]/g,""),
+  version:"1.0",
+  files:{...templates},
+  uploads:[],
+  icon:""
+ };
+ projects.push(p);
+ current=p.id;
+ persist();
+ openEditor();
+}
+
+function activeProject(){
+ return projects.find(p=>p.id===current);
+}
+
+function renderProjects(){
+ $("projectCount").textContent=projects.length;
+ ["recentProjects","allProjects"].forEach(id=>{
+  $(id).innerHTML=projects.map(p=>`
+   <div class="project">
+    <h3>📱 ${escapeHTML(p.name)}</h3>
+    <small>${escapeHTML(p.package)}</small>
+    <br><button class="btn" onclick="selectProject(${p.id})">Open Project</button>
+   </div>`).join("")||"<p>No projects yet. Create your first app!</p>";
+ });
+}
+
+function escapeHTML(s){
+ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function selectProject(id){
+ current=id;
+ openEditor();
+}
+
+function openEditor(){
+ let p=activeProject();
+ if(!p)return;
+ $("editorProject").textContent="Editing: "+p.name;
+ $("buildName").textContent=p.name;
+ $("appName").value=p.name;
+ $("packageName").value=p.package;
+ $("version").value=p.version;
+ $("buildPackage").textContent=p.package;
+ iconData=p.icon||"";
+ if(iconData){
+  $("iconPreview").src=iconData;
+  $("iconPreview").classList.remove("hidden");
+ }else $("iconPreview").classList.add("hidden");
+ renderEditorFiles();
+ loadCode();
+ renderUploaded();
+ showPage("editor",document.querySelector('[data-page="editor"]'));
+}
+
+function renderEditorFiles(){
+ let p=activeProject();
+ if(!p)return;
+ $("editorFiles").innerHTML=Object.keys(p.files).map(f=>
+  `<div class="file ${f===currentFile?'active':''}" onclick="openFile('${f}')">📄 ${escapeHTML(f)}</div>`
+ ).join("");
+}
+
+function openFile(file){
+ currentFile=file;
+ loadCode();
+ renderEditorFiles();
+}
+
+function loadCode(){
+ let p=activeProject();
+ if(!p)return;
+ $("code").value=p.files[currentFile]||"";
+ $("language").value=currentFile.endsWith(".kt")?"kotlin":
+ currentFile.endsWith(".java")?"java":
+ currentFile.endsWith(".css")?"css":
+ currentFile.endsWith(".js")?"javascript":
+ currentFile.endsWith(".xml")?"xml":
+ currentFile.endsWith(".json")?"json":"html";
+}
+
+function changeLanguage(){
+ let lang=$("language").value;
+ let extensions={html:"html",css:"css",javascript:"js",java:"java",kotlin:"kt",xml:"xml",json:"json"};
+ let filename=prompt("Enter filename:", "main."+extensions[lang]);
+ if(!filename)return;
+ currentFile=filename;
+ let p=activeProject();
+ if(!p)return;
+ if(!(filename in p.files))p.files[filename]="";
+ renderEditorFiles();
+ loadCode();
+}
+
+function saveCode(){
+ let p=activeProject();
+ if(!p)return alert("Create or open a project first.");
+ p.files[currentFile]=$("code").value;
+ persist();
+ $("saveStatus").textContent="✓ Code saved successfully";
+}
+
+function runPreview(){
+ saveCode();
+ let p=activeProject();
+ if(!p)return;
+ if(!p.files["index.html"])return alert("This project has no index.html file.");
+ let w=window.open("","_blank");
+ if(!w)return alert("Allow pop-ups to preview your app.");
+ w.document.open();
+ w.document.write(p.files["index.html"]);
+ w.document.close();
+}
+
+function uploadFiles(){
+ let p=activeProject();
+ if(!p)return alert("Open a project first.");
+ let files=$("uploadFiles").files;
+ if(!files.length)return alert("Choose files first.");
+ let list=Array.from(files);
+ let completed=0;
+ list.forEach(file=>{
+  let reader=new FileReader();
+  reader.onload=()=>{
+   p.uploads.push({name:file.name,type:file.type,data:reader.result});
+   completed++;
+   if(completed===list.length){
+    try{
+     persist();
+     renderUploaded();
+     alert("Files uploaded to this browser project.");
+    }catch(e){
+     alert("Storage is full. Try smaller files.");
+    }
+   }
+  };
+  reader.readAsDataURL(file);
+ });
+}
+
+function renderUploaded(){
+ let p=activeProject();
+ if(!p)return;
+ $("fileList").innerHTML=p.uploads.map((f,i)=>
+ `<div class="file">📎 ${escapeHTML(f.name)} <button class="secondary" onclick="downloadUpload(${i})">Download</button></div>`
+ ).join("")||"No uploaded files.";
+}
+
+function downloadUpload(i){
+ let f=activeProject().uploads[i];
+ let a=document.createElement("a");
+ a.href=f.data;a.download=f.name;a.click();
+}
+
+function saveSettings(){
+ let p=activeProject();
+ if(!p)return alert("Open a project first.");
+ p.name=$("appName").value.trim()||p.name;
+ p.package=$("packageName").value.trim()||p.package;
+ p.version=$("version").value.trim()||"1.0";
+ p.icon=iconData;
+ persist();
+ $("buildName").textContent=p.name;
+ $("buildPackage").textContent=p.package;
+ alert("App settings saved.");
+}
+
+$("appIcon").addEventListener("change",e=>{
+ let file=e.target.files[0];
+ if(!file)return;
+ let r=new FileReader();
+ r.onload=()=>{
+  iconData=r.result;
+  $("iconPreview").src=iconData;
+  $("iconPreview").classList.remove("hidden");
+ };
+ r.readAsDataURL(file);
+});
+
+function startBuild(){
+ if(!activeProject())return alert("Open a project first.");
+ $("buildStatus").textContent="Android build server is not connected yet. No APK has been generated.";
+}
+
+function renderUploaded(){
+ let p=activeProject();
+ if(!p)return;
+ $("fileList").innerHTML=p.uploads.map((f,i)=>
+ `<div class="file">📎 ${escapeHTML(f.name)} <button class="secondary" onclick="downloadUpload(${i})">Download</button></div>`
+ ).join("")||"No uploaded files.";
+}
+
+renderProjects();
+</script>
+</body>
+</html>
